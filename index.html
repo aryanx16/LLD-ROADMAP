@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LLD Learning Roadmap Tracker</title>
+<style>
+:root{--bg:#f5f7fb;--panel:#fff;--text:#182230;--muted:#667085;--line:#e6eaf0;--accent:#635bdb;--accent-soft:#efedff;--green:#159568;--shadow:0 8px 28px rgba(20,30,55,.06)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{max-width:1100px;margin:auto;padding:36px 22px 60px}.hero{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;margin-bottom:24px}.eyebrow{color:var(--accent);font-weight:700;text-transform:uppercase;letter-spacing:.1em;font-size:12px}.hero h1{font-size:clamp(28px,4vw,40px);line-height:1.12;margin:8px 0}.hero p{color:var(--muted);margin:0;max-width:620px}.tag{background:var(--accent-soft);color:var(--accent);border-radius:99px;padding:7px 12px;font-size:13px;font-weight:700;white-space:nowrap}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:24px 0}.stat,.panel,.week{background:var(--panel);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow)}.stat{padding:18px}.stat span{color:var(--muted);font-size:13px}.stat strong{display:block;font-size:27px;margin-top:4px}.progress-panel{padding:20px;margin-bottom:22px}.progress-head{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:12px}.progress-head strong{font-size:16px}.progress-head span{color:var(--accent);font-weight:800}.bar{height:10px;background:#edf0f5;border-radius:99px;overflow:hidden}.bar>div{height:100%;width:0;background:linear-gradient(90deg,#635bdb,#8b83f0);border-radius:99px;transition:width .25s}.section-head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:30px 0 14px}.section-head h2{font-size:20px;margin:0}.section-head p{color:var(--muted);margin:3px 0 0;font-size:13px}.weeks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.week{padding:19px}.week-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:12px}.week-label{font-size:11px;font-weight:800;letter-spacing:.08em;color:var(--accent);text-transform:uppercase}.week h3{font-size:18px;margin:3px 0 0}.count{font-size:12px;color:var(--muted);white-space:nowrap}.task-list{display:grid;gap:9px}.task{display:flex;align-items:flex-start;gap:10px;padding:9px 10px;border:1px solid transparent;border-radius:10px;cursor:pointer;transition:.15s}.task:hover{background:#f8f8ff;border-color:#e9e7ff}.task input{appearance:none;width:18px;height:18px;border:1.7px solid #c5cad5;border-radius:5px;margin:2px 0 0;flex:none;cursor:pointer}.task input:checked{background:var(--green);border-color:var(--green)}.task input:checked:after{content:"✓";display:block;color:#fff;font-size:13px;text-align:center;line-height:16px;font-weight:800}.task.done .task-name{color:#89919f;text-decoration:line-through}.task-name{font-size:14px}.week-foot{margin-top:14px;padding-top:12px;border-top:1px solid var(--line);color:var(--muted);font-size:12px}.note{margin-top:22px;padding:18px 20px;border-radius:14px;background:#f0efff;border:1px solid #e3e0ff;color:#403a91}.note strong{display:block;margin-bottom:3px}.note p{margin:0;font-size:13px}.actions{display:flex;gap:9px;flex-wrap:wrap}.btn{border:1px solid var(--line);background:#fff;color:var(--text);border-radius:10px;padding:9px 13px;font-weight:650;cursor:pointer}.btn:hover{border-color:#b8b2ff;color:var(--accent)}.btn.primary{background:var(--accent);border-color:var(--accent);color:white}.footer{margin-top:28px;text-align:center;color:var(--muted);font-size:12px}
+@media(max-width:700px){.wrap{padding:25px 15px 40px}.hero{display:block}.tag{display:inline-block;margin-top:15px}.stats{gap:9px}.stat{padding:13px}.stat strong{font-size:22px}.weeks{grid-template-columns:1fr}.section-head{align-items:flex-start;flex-direction:column}}
+@media print{body{background:#fff}.wrap{max-width:none;padding:0}.week,.stat,.panel{box-shadow:none;break-inside:avoid}.actions{display:none}.weeks{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="hero">
+    <div>
+      <div class="eyebrow">SDE-1 interview preparation</div>
+      <h1>Your LLD learning roadmap</h1>
+      <p>A practical 6-week plan to learn object-oriented design, SOLID, design patterns and interview-style low-level design using C#.</p>
+    </div>
+    <div class="tag">6 weeks · C# track</div>
+  </header>
+
+  <section class="stats" aria-label="Progress summary">
+    <div class="stat"><span>Tasks completed</span><strong id="completed">0 / 27</strong></div>
+    <div class="stat"><span>Overall progress</span><strong id="percent">0%</strong></div>
+    <div class="stat"><span>Current focus</span><strong id="focus" style="font-size:19px">Week 1</strong></div>
+  </section>
+
+  <section class="panel progress-panel">
+    <div class="progress-head"><strong>Roadmap progress</strong><span id="progress-label">0% complete</span></div>
+    <div class="bar" role="progressbar" aria-label="Overall roadmap progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressbar"><div id="progress-fill"></div></div>
+  </section>
+
+  <div class="section-head">
+    <div><h2>Weekly plan</h2><p>Tick off each item as you complete it. Your progress is saved in this browser.</p></div>
+    <div class="actions">
+      <button class="btn" onclick="window.print()">Print roadmap</button>
+      <button class="btn" id="reset">Reset progress</button>
+    </div>
+  </div>
+
+  <section class="weeks" id="weeks">
+    <article class="week" data-week="1"><div class="week-top"><div><div class="week-label">Week 1</div><h3>OOP fundamentals</h3></div><span class="count"></span></div><div class="task-list">
+      <label class="task"><input type="checkbox"><span class="task-name">Classes and objects</span></label>
+      <label class="task"><input type="checkbox"><span class="task-name">Four pillars of OOP</span></label>
+      <label class="task"><input type="checkbox"><span class="task-name">Interfaces and abstract classes</span></label>
+      <label class="task"><input type="checkbox"><span class="task-name">Composition vs. inheritance</span></label>
+      <label class="task"><input type="checkbox"><span class="task-name">Build a small banking application in C#</span></label>
+    </div><div class="week-foot">Outcome: identify classes, responsibilities and relationships.</div></article>
+
+    <article class="week" data-week="2"><div class="week-top"><div><div class="week-label">Week 2</div><h3>SOLID principles</h3></div><span class="count"></span></div><div class="task-list">
+      <label class="task"><input type="checkbox"><span class="task-name">Single Responsibility and Open/Closed</span></label>
+      <label class="task"><input type="checkbox"><span class="task-name">Liskov Substitution</span></label>
+      <label class="task"><input type="checkbox"><span class="task-name">Interface Segregation and Dependency Inversion</span></label>
+      <label class="task"><input type="checkbox"><span class="task-name">Dependency injection in C#</span></label>
+      <label class="task"><input type="checkbox"><span class="task-name">Build a notification system (Email/SMS/WhatsApp)</span></label>
+    </div><div class="week-foot">Outcome: write code that is easier to extend and test.</div></article>
+
+    <article class="week" data-week="3"><div class="week-top"><div><div class="week-label">Week 3</div><h3>Design patterns</h3></div><span class="count"></span></div><div class="task-list">
+      <label class="task"><input type="checkbox"><span class="task-name">Singleton and Factory</span></label>
+      <label class="task"><input type="checkbox"><span class="task-name">Strategy</span></label>
+      <label class="task"><input type="checkbox"><span class="task-name">Observer</span></label>
+      <label class="task"><input type="checkbox"><span class="task-name">Decorator</span></label>
+      <label class="task"><input type="checkbox"><span class="task-name">Adapter</span></label>
+    </div><div class="week-foot">Outcome: recognize when a pattern is useful instead of forcing it.</div></article>
+
+    <article class="week" data-week="4"><div class="week-top"><div><div class="week-label">Week 4</div><h3>UML and class design</h3></div><span class="count"></span></div><div class="task-list">
+      <label class="task"><input type="checkbox"><span class="task-name">UML class diagrams</span></label>
+      <label class="task"><input type="checkbox"><span class="task-name">Association, aggregation and composition</span></label>
+      <label class="task"><input type="checkbox"><span class="task-name">Low coupling and high cohesion</span></label>
+      <label class="task"><input type="checkbox"><span class="task-name">Dependency injection and class responsibilities</span></label>
+      <label class="task"><input type="checkbox"><span class="task-name">Design the Parking Lot class diagram</span></label>
+    </div><div class="week-foot">Outcome: turn requirements into a clear class diagram.</div></article>
+
+    <article class="week" data-week="5"><div class="week-top"><div><div class="week-label">Week 5</div><h3>Interview-style LLD problems</h3></div><span class="count"></span></div><div class="task-list">
+      <label class="task"><input type="checkbox"><span class="task-name">Implement Parking Lot</span></label>
+      <label class="task"><input type="checkbox"><span class="task-name">Design Elevator System</span></label>
+      <label class="task"><input type="checkbox"><span class="task-name">Design ATM System</span></label>
+      <label class="task"><input type="checkbox"><span class="task-name">Design Splitwise</span></label>
+    </div><div class="week-foot">Outcome: clarify requirements, model objects and implement core flows.</div></article>
+
+    <article class="week" data-week="6"><div class="week-top"><div><div class="week-label">Week 6</div><h3>Advanced practice and mocks</h3></div><span class="count"></span></div><div class="task-list">
+      <label class="task"><input type="checkbox"><span class="task-name">Library Management System</span></label>
+      <label class="task"><input type="checkbox"><span class="task-name">Food Ordering System</span></label>
+      <label class="task"><input type="checkbox"><span class="task-name">Tic Tac Toe</span></label>
+      <label class="task"><input type="checkbox"><span class="task-name">Movie Ticket Booking</span></label>
+      <label class="task"><input type="checkbox"><span class="task-name">Logger Framework</span></label>
+    </div><div class="week-foot">Outcome: solve a fresh LLD prompt in an interview-style session.</div></article>
+  </section>
+
+  <aside class="note"><strong>How to use this tracker</strong><p>Spend about 1–1.5 hours a day on LLD, alongside DSA. For every design problem: clarify requirements → identify entities → define relationships → draw UML → implement in C# → test edge cases.</p></aside>
+  <div class="footer">Progress is stored locally in this browser using local storage. Clearing browser data may erase it.</div>
+</main>
+<script>
+(function(){
+  const KEY='lld-roadmap-progress-v1';
+  const boxes=[...document.querySelectorAll('.task input')];
+  let saved={};
+  try{saved=JSON.parse(localStorage.getItem(KEY)||'{}')||{};}catch(e){saved={};}
+  boxes.forEach((box,i)=>{box.checked=!!saved[i];box.closest('.task').classList.toggle('done',box.checked);box.addEventListener('change',()=>{box.closest('.task').classList.toggle('done',box.checked);save();});});
+  function save(){
+    const state={};boxes.forEach((b,i)=>state[i]=b.checked);
+    try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}
+    update();
+  }
+  function update(){
+    const total=boxes.length,done=boxes.filter(b=>b.checked).length,pct=Math.round(done/total*100);
+    document.getElementById('completed').textContent=done+' / '+total;
+    document.getElementById('percent').textContent=pct+'%';
+    document.getElementById('progress-label').textContent=pct+'% complete';
+    document.getElementById('progress-fill').style.width=pct+'%';
+    const bar=document.getElementById('progressbar');bar.setAttribute('aria-valuenow',pct);
+    let current=6;
+    document.querySelectorAll('.week').forEach((week)=>{
+      const inputs=[...week.querySelectorAll('input')],n=inputs.filter(x=>x.checked).length;
+      week.querySelector('.count').textContent=n+'/'+inputs.length+' done';
+      if(n<inputs.length && current===6) current=Number(week.dataset.week);
+    });
+    document.getElementById('focus').textContent=done===total?'Completed':'Week '+current;
+  }
+  document.getElementById('reset').addEventListener('click',()=>{
+    if(confirm('Reset all roadmap progress? This cannot be undone.')){
+      boxes.forEach(b=>{b.checked=false;b.closest('.task').classList.remove('done');});
+      try{localStorage.removeItem(KEY);}catch(e){}
+      update();
+    }
+  });
+  update();
+})();
+</script>
+</body>
+</html>
